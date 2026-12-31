@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import Image from "next/image";
 import { assets } from "@/assets/assets";
 
-const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1568240449607442433/sI4GpUMCzJulRRpOsjGuWI9dhKv4P-Mz83D_yHYL_C8fP32xZwxt4TrdiBu8ID-yhP-5';
+const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1588292140843147314/znFnHrV_GHSPmUThHEP65FlFy62vrqc6jobfMmdiCEXt1_rOZB1p2T0wkDpVsyHO1_a9'
 
 // Bdl had l-ma3lomat b l-ma3lomat l7a9i9iya dyal l-bank
 const BANK_NAME = 'Attijariwafa Bank';
