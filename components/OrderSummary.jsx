@@ -19,6 +19,7 @@ const OrderSummary = () => {
   const [showPaymentOptions, setShowPaymentOptions] = useState(false)
   const [paymentMethod, setPaymentMethod] = useState(null)
   const [receipt, setReceipt] = useState(null)
+  
   const [receiptPreview, setReceiptPreview] = useState(null)
 
   const selectedAddress = addresses.find((address) => address._id === selectedAddressId) || addresses[0] || null
