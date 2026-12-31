@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 27.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 73 73" style="enable-background:new 0 0 73 73;" xml:space="preserve">
+<style type="text/css">
+	.st0{clip-path:url(#SVGID_00000155138596241724373400000011588850723368479127_);}
+	.st1{fill:#29B473;fill-opacity:0.1;stroke:#29B473;stroke-opacity:0.3;}
+	.st2{fill:#29B473;}
+</style>
+<g>
+	<defs>
+		<rect id="SVGID_1_" y="0" width="73" height="73"/>
+	</defs>
+	<clipPath id="SVGID_00000159460345422553711740000007089060072012946333_">
+		<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
+	</clipPath>
+	<g style="clip-path:url(#SVGID_00000159460345422553711740000007089060072012946333_);">
+		<path class="st1" d="M68.5,0.5h-64c-2.21,0-4,1.79-4,4v64c0,2.21,1.79,4,4,4h64c2.21,0,4-1.79,4-4v-64
+			C72.5,2.29,70.71,0.5,68.5,0.5z"/>
+		<path class="st2" d="M40.89,36.88L39,38v20l17-10V28L40.89,36.88z"/>
+		<path class="st2" d="M44,18.82L37.19,15L19,25.18L25.82,29L44,18.82z"/>
+		<path class="st2" d="M55,25.48L47.16,21L29,31.52l1.04,0.54l6.8,3.94l6.76-3.91L55,25.48z"/>
+		<path class="st2" d="M27.65,38.59l-3.15-1.65v-5.13L18,28v20l17,10V38l-7.35-4.31V38.59z"/>
+	</g>
+</g>
+</svg>
