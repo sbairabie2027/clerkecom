@@ -10,7 +10,7 @@ import { FaFacebookF, FaInstagram } from "react-icons/fa6";
 import { FiCopy, FiMail, FiPhone } from "react-icons/fi";
 
 const contactInfo = [
-  { label: "E-mail", value: "contact@rswolfnutrition.ma", Icon: FiMail },
+  { label: "E-mail", value: "sbairabie181@gmail.com", Icon: FiMail },
   { label: "Téléphone", value: "+212 675-861428", Icon: FiPhone },
 ];
 
