@@ -6,9 +6,9 @@ import { assets } from "@/assets/assets";
 
 const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1588292140843147314/znFnHrV_GHSPmUThHEP65FlFy62vrqc6jobfMmdiCEXt1_rOZB1p2T0wkDpVsyHO1_a9'
 // Remplacez ces valeurs par les informations bancaires réelles de RS Wolf Nutrition
-const BANK_NAME = 'Attijariwafa Bank';
-const BANK_ACCOUNT_NAME = 'RS Wolf Nutrition';
-const BANK_RIB = '007 780 0000000000000000 00';
+const BANK_NAME = 'banque populaire';
+const BANK_ACCOUNT_NAME = 'Mr SBAI RABIE';
+const BANK_RIB = '127 480 2111159985680004 59';
 
 const OrderSummary = () => {
   const { currency, router, getCartCount, getCartAmount, products, cartItems, setCartItems, addresses } = useAppContext()
@@ -24,8 +24,8 @@ const OrderSummary = () => {
   const selectedAddress = addresses.find((address) => address._id === selectedAddressId) || addresses[0] || null
 
   const subtotal = getCartAmount()
-  const tax = Math.floor(subtotal * 0.02)
-  const total = subtotal + tax
+  // const tax = Math.floor(subtotal * 0.02)
+  const total = subtotal
 
   const handleAddressSelect = (address) => {
     setSelectedAddressId(address._id);
@@ -164,8 +164,8 @@ const OrderSummary = () => {
                      `• Nombre d'articles : ${currentItemsCount}\n` +
                      `• Variantes : ${cartItemsArray.length}\n` +
                      `• Sous-total : ${currency}${currentSubtotal.toFixed(2)}\n` +
-                     `• Taxes (2 %) : ${currency}${currentTax.toFixed(2)}\n` +
-                     `🔥 **Total : ${currency}${currentTotal.toFixed(2)}**`,
+                    //  `• Taxes (2 %) : ${currency}${currentTax.toFixed(2)}\n` +
+                     `🔥 **Total : ${currency+(total+35)}**`,
         color: isBankTransfer ? 3447003 : 3066993
       }
 
@@ -305,14 +305,14 @@ const OrderSummary = () => {
             <p className="uppercase text-gray-600">Articles {getCartCount()}</p>
             <p className="text-gray-800">{currency}{subtotal}</p>
           </div>
-          <div className="flex justify-between">
+          {/* <div className="flex justify-between">
             <p className="text-gray-600">Livraison</p>
             <p className="font-medium text-gray-800">Gratuite</p>
-          </div>
-          <div className="flex justify-between">
+          </div> */}
+          {/* <div className="flex justify-between">
             <p className="text-gray-600">Taxes (2 %)</p>
             <p className="font-medium text-gray-800">{currency}{tax}</p>
-          </div>
+          </div> */}
           <div className="flex justify-between text-lg md:text-xl font-medium border-t pt-3">
             <p>Total</p>
             <p>{currency}{total}</p>

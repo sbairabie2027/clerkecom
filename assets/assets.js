@@ -23,16 +23,7 @@ import star_dull_icon from "./star_dull_icon.svg";
 import header_headphone_image from "./header_headphone_image.png";
 import header_playstation_image from "./header_playstation_image.png";
 import header_macbook_image from "./header_macbook_image.png";
-import macbook_image from "./macbook_image.png";
-import bose_headphone_image from "./bose_headphone_image.png";
-import apple_earphone_image from "./apple_earphone_image.png";
-import samsung_s23phone_image from "./samsung_s23phone_image.png";
-import venu_watch_image from "./venu_watch_image.png";
-import upload_area from "./upload_area.png";
-import cannon_camera_image from "./cannon_camera_image.png";
-import sony_airbuds_image from "./sony_airbuds_image.png";
-import asus_laptop_image from "./asus_laptop_image.png";
-import projector_image from "./projector_image.png";
+
 
 import girl_with_headphone_image from "./girl_with_headphone_image.png";
 import girl_with_earphone_image from "./girl_with_earphone_image.png";
@@ -45,8 +36,15 @@ import about_us from "./about_us.svg";
 import contact_us from "./contact_us.svg";
 import linkdin_icon from "./linkdin_icon.svg";
 
+import massGainer from "./mass_gainer.jpeg";
+import wheyPro from "./whey_protein.jpeg";
+import wheyiso from "./iso.jpeg";
+
 
 export const assets = {
+  massGainer,
+  wheyPro,
+  wheyiso,
   linkdin_icon,
   about_us,
   contact_us,
@@ -75,17 +73,6 @@ export const assets = {
   header_headphone_image,
   header_playstation_image,
   header_macbook_image,
-  macbook_image,
-  bose_headphone_image,
-  apple_earphone_image,
-  samsung_s23phone_image,
-  venu_watch_image,
-  upload_area,
-  cannon_camera_image,
-  sony_airbuds_image,
-  asus_laptop_image,
-  projector_image,
-  
   girl_with_headphone_image,
   girl_with_earphone_image,
   md_controller_image,

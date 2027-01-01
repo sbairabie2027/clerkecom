@@ -1,6 +1,5 @@
 'use client'
 import React, { useState, useEffect } from "react";
-import { assets } from "@/assets/assets";
 import Image from "next/image";
 import { useAppContext } from "@/context/AppContext";
 import { useParams, useRouter } from "next/navigation";
@@ -9,6 +8,7 @@ import toast from "react-hot-toast";
 import Footer from "@/components/seller/Footer";
 import Loading from "@/components/Loading";
 import { CATEGORIES, DEFAULT_CATEGORY } from "@/config/categories";
+import { FiUploadCloud, FiX } from "react-icons/fi";
 
 const UpdateProduct = () => {
   const { getToken, fetchProductData } = useAppContext();
@@ -66,7 +66,8 @@ const UpdateProduct = () => {
             setOfferPrice(product.offerPrice.toString());
             setStock(product.stock !== false);
             setFlavors(Array.isArray(product.flavors) ? product.flavors : []);
-            setExistingImages(Array.isArray(product.image) ? product.image : []);
+            // filter(Boolean) retire les URLs vides
+            setExistingImages(Array.isArray(product.image) ? product.image.filter(Boolean) : []);
           } else {
             toast.error('Product not found');
             router.push('/seller/product-list');
@@ -150,11 +151,10 @@ const UpdateProduct = () => {
                   <button
                     type="button"
                     onClick={() => handleRemoveExistingImage(index)}
+                    aria-label="Remove image"
                     className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600"
                   >
-                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                    <FiX size={12} aria-hidden="true" />
                   </button>
                 </div>
               ))}
@@ -175,14 +175,21 @@ const UpdateProduct = () => {
                       });
                     }}
                   />
-                  <Image
-                    className="w-20 h-20 sm:w-24 sm:h-24 object-cover cursor-pointer rounded border border-gray-200"
-                    src={newPreviews[index] || assets.upload_area}
-                    alt="Upload new image"
-                    width={100}
-                    height={100}
-                    unoptimized={Boolean(newPreviews[index])}
-                  />
+                  {newPreviews[index] ? (
+                    <Image
+                      className="w-20 h-20 sm:w-24 sm:h-24 object-cover cursor-pointer rounded border border-gray-200"
+                      src={newPreviews[index]}
+                      alt="New product image"
+                      width={100}
+                      height={100}
+                      unoptimized
+                    />
+                  ) : (
+                    <span className="w-20 h-20 sm:w-24 sm:h-24 flex flex-col items-center justify-center gap-1 cursor-pointer rounded border border-dashed border-gray-300 text-gray-400 hover:border-rose-500 hover:text-rose-500 transition">
+                      <FiUploadCloud size={24} aria-hidden="true" />
+                      <span className="text-xs">Upload</span>
+                    </span>
+                  )}
                 </label>
               ))}
             </div>
@@ -278,8 +285,8 @@ const UpdateProduct = () => {
                 onChange={(e) => setStock(e.target.value === 'true')}
                 value={String(stock)}
               >
-                <option value="true">In stock</option>
-                <option value="false">Out of stock</option>
+                <option value="true">En stock</option>
+                <option value="false">Rupture de stock</option>
               </select>
             </div>
           </div>

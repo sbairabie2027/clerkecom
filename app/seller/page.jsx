@@ -1,12 +1,12 @@
 'use client'
 import React, { useState, useEffect } from "react";
-import { assets } from "@/assets/assets";
 import Image from "next/image";
 import { useAppContext } from "@/context/AppContext";
 import axios from "axios";
 import toast from "react-hot-toast";
 import Footer from "@/components/seller/Footer";
 import { CATEGORIES, DEFAULT_CATEGORY } from "@/config/categories";
+import { FiUploadCloud } from "react-icons/fi";
 
 const AddProduct = () => {
   const { getToken, fetchProductData } = useAppContext();
@@ -42,6 +42,7 @@ const AddProduct = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setLoading(true);
 
     const formData = new FormData();
@@ -66,6 +67,7 @@ const AddProduct = () => {
       if (data.success) {
         toast.success(data.message);
         await fetchProductData();
+        form.reset(); // vide les champs fichier
         setFiles([null, null, null, null]);
         setName('');
         setDescription('');
@@ -107,14 +109,21 @@ const AddProduct = () => {
                     });
                   }}
                 />
-                <Image
-                  className="w-20 h-20 sm:w-24 sm:h-24 object-cover cursor-pointer rounded border border-gray-200"
-                  src={previews[index] || assets.upload_area}
-                  alt={`Product image ${index + 1}`}
-                  width={100}
-                  height={100}
-                  unoptimized={Boolean(previews[index])}
-                />
+                {previews[index] ? (
+                  <Image
+                    className="w-20 h-20 sm:w-24 sm:h-24 object-cover cursor-pointer rounded border border-gray-200"
+                    src={previews[index]}
+                    alt={`Product image ${index + 1}`}
+                    width={100}
+                    height={100}
+                    unoptimized
+                  />
+                ) : (
+                  <span className="w-20 h-20 sm:w-24 sm:h-24 flex flex-col items-center justify-center gap-1 cursor-pointer rounded border border-dashed border-gray-300 text-gray-400 hover:border-rose-500 hover:text-rose-500 transition">
+                    <FiUploadCloud size={24} aria-hidden="true" />
+                    <span className="text-xs">Upload</span>
+                  </span>
+                )}
               </label>
             ))}
           </div>
@@ -207,8 +216,8 @@ const AddProduct = () => {
               onChange={(e) => setStock(e.target.value === 'true')}
               value={String(stock)}
             >
-              <option value="true">In stock</option>
-              <option value="false">Out of stock</option>
+              <option value="true">En stock</option>
+              <option value="false">Rupture de stock</option>
             </select>
           </div>
         </div>

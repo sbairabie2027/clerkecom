@@ -6,26 +6,26 @@ import { useAppContext } from "@/context/AppContext";
 const products = [
   {
     id: 1,
-    image: assets.girl_with_headphone_image,
-    title: "Protéines & Récupération",
+    image: assets.wheyPro,
+    title: "Whey Protein",
     description:
-      "Formules whey et isolats pour soutenir la masse musculaire après l'effort.",
+      "La protéine du quotidien pour développer et maintenir votre masse musculaire.",
     path: "/all-products/whey-protein",
   },
   {
     id: 2,
-    image: assets.girl_with_earphone_image,
-    title: "Énergie & Focus",
+    image: assets.wheyiso,
+    title: "Whey Isolate",
     description:
-      "Pré-entraînements, créatine et acides aminés pour vos séances intenses.",
+      "Une protéine plus filtrée, idéale pour la sèche : moins de glucides et de lipides.",
     path: "/all-products/whey-isolate",
   },
   {
     id: 3,
-    image: assets.boy_with_laptop_image,
+    image: assets.massGainer,
     title: "Prise de Masse",
     description:
-      "Gainers riches en calories et nutriments essentiels pour dépasser vos paliers.",
+      "Des gainers riches en calories et en protéines pour accompagner votre prise de poids.",
     path: "/all-products/gainers",
   },
 ];

@@ -1,6 +1,5 @@
 "use client"
 import { useEffect, useState } from "react";
-import { assets } from "@/assets/assets";
 import ProductCard from "@/components/ProductCard";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -10,7 +9,7 @@ import { useParams } from "next/navigation";
 import Loading from "@/components/Loading";
 import { useAppContext } from "@/context/AppContext";
 import React from "react";
-import Link from "next/link";
+import { FiShoppingCart, FiZap } from "react-icons/fi";
 
 const Product = () => {
 
@@ -39,6 +38,7 @@ const Product = () => {
         const product = products.find(product => product._id === id);
         setProductData(product);
         setSelectedFlavor('');
+        setMainImage(null);
     }
 
     useEffect(() => {
@@ -56,7 +56,7 @@ const Product = () => {
                     <div className="overflow-hidden bg-gray-500/10 mb-4 aspect-square">
                         <Image
                             src={mainImage || productData.image[0]}
-                            alt={productData.name || "Product image"}
+                            alt={productData.name || "Image du produit"}
                             className="w-full h-full object-cover mix-blend-multiply"
                             width={1280}
                             height={720}
@@ -72,7 +72,7 @@ const Product = () => {
                             >
                                 <Image
                                     src={image}
-                                    alt="alt"
+                                    alt={`${productData.name} - image ${index + 1}`}
                                     className="w-full h-full object-cover mix-blend-multiply"
                                     width={1280}
                                     height={720}
@@ -99,7 +99,7 @@ const Product = () => {
                     </p>
                     {hasFlavors && (
                         <div className="mt-6 motion-preset-fade motion-duration-1500">
-                            <p className="text-base font-medium text-gray-700 mb-2">Flavors</p>
+                            <p className="text-base font-medium text-gray-700 mb-2">Saveurs</p>
                             <div className="flex flex-wrap gap-2">
                                 {productData.flavors.map((flavor, index) => (
                                     <button
@@ -117,7 +117,7 @@ const Product = () => {
                                 ))}
                             </div>
                             {flavorMissing && (
-                                <p className="text-xs text-rose-600 mt-2">Please choose a flavor before adding to cart.</p>
+                                <p className="text-xs text-rose-600 mt-2">Veuillez choisir une saveur avant d&apos;ajouter au panier.</p>
                             )}
                         </div>
                     )}
@@ -125,24 +125,16 @@ const Product = () => {
                     <div className="overflow-x-auto motion-preset-fade  motion-duration-2000">
                         <table className="table-auto border-collapse w-full max-w-72">
                             <tbody>
-                                {/* <tr>
-                                    <td className="text-gray-600 font-medium">Brand</td>
-                                    <td className="text-gray-800/50 ">Generic</td>
-                                </tr>
                                 <tr>
-                                    <td className="text-gray-600 font-medium">Color</td>
-                                    <td className="text-gray-800/50 ">Multi</td>
-                                </tr> */}
-                                <tr>
-                                    <td className="text-gray-600 font-medium">Category</td>
+                                    <td className="text-gray-600 font-medium">Catégorie</td>
                                     <td className="text-gray-800/50">
                                         {productData.category}
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td className="text-gray-600 font-medium">Stock</td>
+                                    <td className="text-gray-600 font-medium">Disponibilité</td>
                                     <td className={productData.stock === false ? "text-rose-600 font-medium" : "text-gray-800/50"}>
-                                        {productData.stock === false ? 'Out of stock' : 'In stock'}
+                                        {productData.stock === false ? 'Rupture de stock' : 'En stock'}
                                     </td>
                                 </tr>
                             </tbody>
@@ -150,24 +142,21 @@ const Product = () => {
                     </div>
 
                     <div className="flex items-center mt-10 gap-4">
-                        
-
-                        <button onClick={handleAddToCart} disabled={productData.stock === false || flavorMissing} className="w-full py-3.5 bg-gray-100 text-gray-800/80 hover:bg-gray-200 transition disabled:opacity-50 disabled:cursor-not-allowed">
-                            Add to Cart
+                        <button onClick={handleAddToCart} disabled={productData.stock === false || flavorMissing} className="w-full flex items-center justify-center gap-2 py-3.5 bg-gray-100 text-gray-800/80 hover:bg-gray-200 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                            <FiShoppingCart aria-hidden="true" />
+                            Ajouter au panier
                         </button>
-                        
-                         
 
-                        <button onClick={handleBuyNow} disabled={productData.stock === false || flavorMissing} className="w-full py-3.5 bg-rose-500 text-white hover:bg-rose-600 transition disabled:opacity-50 disabled:cursor-not-allowed">
-                            Buy now
+                        <button onClick={handleBuyNow} disabled={productData.stock === false || flavorMissing} className="w-full flex items-center justify-center gap-2 py-3.5 bg-rose-500 text-white hover:bg-rose-600 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                            <FiZap aria-hidden="true" />
+                            Acheter maintenant
                         </button>
-                        
                     </div>
                 </div>
             </div>
             <div className="flex flex-col items-center">
                 <div className="flex flex-col items-center mb-4 mt-16">
-                    <p className="text-3xl font-medium">Featured <span className="font-medium text-rose-600">Products</span></p>
+                    <p className="text-3xl font-medium">Produits <span className="font-medium text-rose-600">similaires</span></p>
                     <div className="w-28 h-0.5 bg-rose-600 mt-2"></div>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 mt-6 pb-14 w-full">
