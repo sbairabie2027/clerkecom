@@ -34,7 +34,7 @@ const CategoryProducts = () => {
         {/* Search */}
         <input
           type="text"
-          placeholder={`Search in ${categoryName}...`}
+          placeholder={`Rechercher dans ${categoryName}...`}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="mt-6 w-full md:w-1/3 border  px-4 py-2 outline-none focus:ring-2 focus:ring-rose-500"

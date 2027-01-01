@@ -24,11 +24,11 @@ const AddAddress = () => {
         e.preventDefault()
 
         if (!address.fullName || !address.phoneNumber || !address.pincode || !address.area || !address.city || !address.state) {
-            return toast.error('Please fill in all the address fields')
+            return toast.error('Veuillez remplir tous les champs de l\'adresse')
         }
 
         addAddress(address)
-        toast.success('Address added successfully')
+        toast.success('Adresse ajoutée avec succès')
         router.push('/cart')
     }
 
@@ -38,35 +38,34 @@ const AddAddress = () => {
             <div className="px-6 md:px-16 lg:px-32 py-16 flex flex-col md:flex-row justify-between">
                 <form onSubmit={onSubmitHandler} className="w-full">
                     <p className="text-2xl md:text-3xl text-gray-500">
-                        Add Shipping <span className="font-semibold text-rose-600">Address</span>
+                        Ajouter une adresse de <span className="font-semibold text-rose-600">livraison</span>
                     </p>
                     <div className="space-y-3 max-w-sm mt-10">
                         <input
                             className="px-2 py-2.5 focus:border-rose-500 transition border border-gray-500/30 rounded outline-none w-full text-gray-500"
                             type="text"
-                            placeholder="Full name"
+                            placeholder="Nom complet"
                             onChange={(e) => setAddress({ ...address, fullName: e.target.value })}
                             value={address.fullName}
                         />
                         <input
                             className="px-2 py-2.5 focus:border-rose-500 transition border border-gray-500/30 rounded outline-none w-full text-gray-500"
                             type="text"
-                            placeholder="Phone number"
+                            placeholder="Numéro de téléphone"
                             onChange={(e) => setAddress({ ...address, phoneNumber: e.target.value })}
                             value={address.phoneNumber}
                         />
                         <input
                             className="px-2 py-2.5 focus:border-rose-500 transition border border-gray-500/30 rounded outline-none w-full text-gray-500"
                             type="text"
-                            placeholder="Pin code"
+                            placeholder="Code postal"
                             onChange={(e) => setAddress({ ...address, pincode: e.target.value })}
                             value={address.pincode}
                         />
                         <textarea
                             className="px-2 py-2.5 focus:border-rose-500 transition border border-gray-500/30 rounded outline-none w-full text-gray-500 resize-none"
-                            type="text"
                             rows={4}
-                            placeholder="Address (Area and Street)"
+                            placeholder="Adresse (Quartier et rue)"
                             onChange={(e) => setAddress({ ...address, area: e.target.value })}
                             value={address.area}
                         ></textarea>
@@ -74,27 +73,27 @@ const AddAddress = () => {
                             <input
                                 className="px-2 py-2.5 focus:border-rose-500 transition border border-gray-500/30 rounded outline-none w-full text-gray-500"
                                 type="text"
-                                placeholder="City/District/Town"
+                                placeholder="Ville / Commune"
                                 onChange={(e) => setAddress({ ...address, city: e.target.value })}
                                 value={address.city}
                             />
                             <input
                                 className="px-2 py-2.5 focus:border-rose-500 transition border border-gray-500/30 rounded outline-none w-full text-gray-500"
                                 type="text"
-                                placeholder="State"
+                                placeholder="Région"
                                 onChange={(e) => setAddress({ ...address, state: e.target.value })}
                                 value={address.state}
                             />
                         </div>
                     </div>
                     <button type="submit" className="max-w-sm w-full mt-6 bg-rose-600 text-white py-3 hover:bg-rose-700 uppercase">
-                        Save address
+                        Enregistrer l&apos;adresse
                     </button>
                 </form>
                 <Image
                     className="md:mr-16 mt-16 md:mt-0"
                     src={assets.my_location_image}
-                    alt="my_location_image"
+                    alt="Localisation de livraison RS Wolf Nutrition"
                 />
             </div>
             <Footer />

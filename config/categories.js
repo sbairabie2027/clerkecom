@@ -2,7 +2,7 @@ export const CATEGORIES = [
   'Whey Protein',
   'Whey Isolate',
   'Gainers',
-  'Bcaa',
+  'Bcaa / Eaa',
   'Fat burner',
   'Zinc',
   'Omega-3',

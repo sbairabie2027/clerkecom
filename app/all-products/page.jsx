@@ -12,7 +12,7 @@ const AllProducts = () => {
   const { products, loading } = useAppContext();
   const [search, setSearch] = useState("");
 
-  // filter products by search
+  // Filtrer les produits par recherche
   const filteredProducts = products.filter(product =>
     product.name.toLowerCase().includes(search.toLowerCase())
   );
@@ -23,17 +23,19 @@ const AllProducts = () => {
 
       <div className="flex flex-col items-start px-6 md:px-16 lg:px-32">
         <div className="flex flex-col items-end pt-12">
-<p className="text-2xl font-medium capitalize motion-preset-slide-left  motion-duration-2000">All products</p>
+          <p className="text-2xl font-medium capitalize motion-preset-slide-left motion-duration-2000">
+            Tous les produits
+          </p>
           <div className="w-16 h-0.5 bg-rose-600 rounded-full"></div>
         </div>
 
-        {/* Search input */}
+        {/* Champ de recherche */}
         <input
           type="text"
-          placeholder="Search product..."
+          placeholder="Rechercher un produit..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="mt-6 w-full md:w-1/3 border  px-4 py-2 outline-none focus:ring-2 focus:ring-rose-500"
+          className="mt-6 w-full md:w-1/3 border px-4 py-2 outline-none focus:ring-2 focus:ring-rose-500"
         />
 
         {/* CategoriesNav */}

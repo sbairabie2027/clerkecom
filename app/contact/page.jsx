@@ -5,166 +5,107 @@ import Image from "next/image";
 import { assets } from "@/assets/assets";
 import toast from "react-hot-toast";
 
-import React, { useState } from 'react';
-import emailjs from '@emailjs/browser';
+import React from "react";
+import { FaFacebookF, FaInstagram } from "react-icons/fa6";
+import { FiCopy, FiMail, FiPhone } from "react-icons/fi";
 
-export const Contact = () => {
-  const [formData, setFormData] = useState({
-    user_name: '',
-    user_email: '',
-    message: ''
-  });
-  const [loading, setLoading] = useState(false);
+const contactInfo = [
+  { label: "E-mail", value: "contact@rswolfnutrition.ma", Icon: FiMail },
+  { label: "Téléphone", value: "+212 675-861428", Icon: FiPhone },
+];
 
-  const sendEmail = (e) => {
-    e.preventDefault();
-    setLoading(true);
+const socialLinks = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/rs_wolfnutrition/",
+    Icon: FaInstagram,
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/RsWolfNutrition/",
+    Icon: FaFacebookF,
+  },
+];
 
-    emailjs
-      .send(
-        'service_jooerpo',
-        'template_hppnteo',
-        {
-          user_name: formData.user_name,
-          user_email: formData.user_email,
-          message: formData.message,
-        },
-        'FO0WKTlfmMfylOYHt'
-      )
-      .then(
-        () => {
-          toast.success("Message sent successfully!");
-          setFormData({ user_name: '', user_email: '', message: '' });
-          setLoading(false);
-        },
-        (error) => {
-          console.error('EmailJS Error:', error);
-          toast.error("Failed to send message. Try again.");
-          setLoading(false);
-        }
-      );
+const ContactUs = () => {
+  const handleCopy = async (value, label) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      toast.success(`${label} copié !`);
+    } catch {
+      toast.error("Impossible de copier.");
+    }
   };
 
   return (
-    <form onSubmit={sendEmail} className="space-y-3 w-full">
-      <input
-        required
-        className="px-2 py-2.5 focus:border-rose-500 transition border border-gray-500/30 rounded outline-none w-full text-gray-500 text-sm"
-        type="text"
-        name="user_name"
-        placeholder="Your name"
-        value={formData.user_name}
-        onChange={(e) => setFormData({ ...formData, user_name: e.target.value })}
-      />
+    <>
+      <Navbar />
+      <div className="px-6 md:px-16 lg:px-32 py-16 flex flex-col md:flex-row justify-between items-center motion-preset-focus">
+        <div className="w-full max-w-md space-y-6">
+          <p className="text-2xl md:text-3xl text-gray-500">
+            Contactez-<span className="font-semibold text-rose-600">nous</span>
+          </p>
+          <p className="text-gray-400 text-sm">
+            Contactez-nous directement par e-mail ou par téléphone. Cliquez pour
+            copier !
+          </p>
 
-      <input
-        required
-        className="px-2 py-2.5 focus:border-rose-500 transition border border-gray-500/30 rounded outline-none w-full text-gray-500 text-sm"
-        type="email"
-        placeholder="Your email"
-        name="user_email"
-        value={formData.user_email}
-        onChange={(e) => setFormData({ ...formData, user_email: e.target.value })}
-      />
+          {contactInfo.map(({ label, value, Icon }) => (
+            <button
+              type="button"
+              key={label}
+              onClick={() => handleCopy(value, label)}
+              className="w-full text-left flex items-center gap-4 p-4 border border-gray-400/30 rounded cursor-pointer hover:border-rose-500 hover:bg-rose-50 transition group"
+            >
+              <span className="p-2 bg-rose-100 rounded-full">
+                <Icon className="w-5 h-5 text-rose-600" aria-hidden="true" />
+              </span>
+              <span className="flex-1">
+                <span className="block text-xs text-gray-400">{label}</span>
+                <span className="block text-gray-700 font-medium">{value}</span>
+              </span>
+              <FiCopy
+                className="w-4 h-4 text-gray-300 group-hover:text-rose-500 transition"
+                aria-hidden="true"
+              />
+            </button>
+          ))}
 
-      <textarea
-        required
-        rows={4}
-        className="px-2 py-2.5 focus:border-rose-500 transition border border-gray-500/30 rounded outline-none w-full text-gray-500 text-sm resize-none"
-        placeholder="Your message"
-        name="message"
-        value={formData.message}
-        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-      />
+          <div className="flex items-center gap-3">
+            <span className="text-sm text-gray-400">Suivez-nous</span>
+            {socialLinks.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-100 text-rose-600 transition hover:bg-rose-600 hover:text-white"
+              >
+                <Icon size={18} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full bg-rose-600 text-white py-3 hover:bg-rose-700 uppercase transition duration-150 disabled:opacity-50 text-sm font-medium"
-      >
-        {loading ? "Sending..." : "Send Message"}
-      </button>
-    </form>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3311.6039548255703!2d-5.551288624290219!3d33.89985237321507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda045a4204f5e41%3A0x69964e4240cbb79e!2sRs%20wolf%20Nutrition!5e0!3m2!1sfr!2sma!4v1798826885858!5m2!1sfr!2sma"
+            title="RS Wolf Nutrition sur Google Maps"
+            className="w-full h-72 md:h-80 rounded border border-gray-400/30"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+
+        <Image
+          className="md:ml-16 mt-10 md:mt-0 w-96 motion-scale-in-0 duration-[6s]"
+          src={assets.contact_us}
+          alt="Contactez RS Wolf Nutrition"
+        />
+      </div>
+      <Footer />
+    </>
   );
-};
-
-const ContactUs = () => {
-
-    const contactInfo = [
-        {
-            label: "Email",
-            value: "sassianasdev@gmail.com",
-            icon: (
-                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-            ),
-        },
-        {
-            label: "Phone",
-            value: "+21269400699",
-            icon: (
-                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-            ),
-        },
-    ];
-
-    const handleCopy = (value, label) => {
-        navigator.clipboard.writeText(value);
-        toast.success(`${label} copied!`);
-    };
-
-    return (
-        <>
-            <Navbar />
-            <div className="px-6 md:px-16 lg:px-32 py-16 flex flex-col md:flex-row justify-between items-center motion-preset-focus">
-                
-                <div className="w-full max-w-md space-y-6">
-                    <p className="text-2xl md:text-3xl text-gray-500">
-                        Contact <span className="font-semibold text-rose-600">Us</span>
-                    </p>
-                    <p className="text-gray-400 text-sm">
-                        Reach out to us directly via email or phone. Click to copy!
-                    </p>
-
-                    {contactInfo.map((item) => (
-                        <div
-                            key={item.label}
-                            onClick={() => handleCopy(item.value, item.label)}
-                            className="flex items-center gap-4 p-4 border border-gray-400/30 rounded cursor-pointer hover:border-rose-500 hover:bg-rose-50 transition group"
-                        >
-                            <div className="p-2 bg-rose-100 rounded-full">
-                                {item.icon}
-                            </div>
-                            <div className="flex-1">
-                                <p className="text-xs text-gray-400">{item.label}</p>
-                                <p className="text-gray-700 font-medium">{item.value}</p>
-                            </div>
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="w-4 h-4 text-gray-300 group-hover:text-rose-500 transition"
-                                fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            >
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                            </svg>
-                        </div>
-                    ))}
-                    
-                    <Contact />
-                </div>
-
-                <Image
-                    className="md:ml-16 mt-10 md:mt-0 w-96 motion-scale-in-0 duration-[6s]"
-                    src={assets.contact_us}
-                    alt="contact_image"
-                />
-
-            </div>
-            <Footer />
-        </>
-    );
 };
 
 export default ContactUs;

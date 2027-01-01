@@ -23,7 +23,7 @@ const Breadcrumb = ({ productData}) => {
         
         <li className="hover:text-gray-400 flex-shrink-0">
           <Link href={'/all-products'}>
-            product 
+            Produits
           </Link>
         </li>
         <span className="flex-shrink-0">/</span>
