@@ -23,6 +23,14 @@ const Product = () => {
     const hasFlavors = Array.isArray(productData?.flavors) && productData.flavors.length > 0;
     const flavorMissing = hasFlavors && !selectedFlavor;
 
+    const priceNum = Number(productData?.price);
+    const offerPriceNum = Number(productData?.offerPrice);
+    const showStrikePrice =
+        Number.isFinite(priceNum) &&
+        priceNum > 0 &&
+        Number.isFinite(offerPriceNum) &&
+        priceNum > offerPriceNum;
+
     const handleBuyNow = () => {
         if (flavorMissing) return
         addToCart(productData._id, selectedFlavor || undefined);
@@ -32,7 +40,6 @@ const Product = () => {
         if (flavorMissing) return
         addToCart(productData._id, selectedFlavor || undefined)
     }
-
 
     const fetchProductData = async () => {
         const product = products.find(product => product._id === id);
@@ -91,11 +98,14 @@ const Product = () => {
                     <p className="text-gray-600 mt-3  motion-preset-fade  motion-duration-1500">
                         {productData.description}
                     </p>
+     
                     <p className="text-3xl font-medium mt-6  motion-preset-fade  motion-duration-1500">
                         {currency}{productData.offerPrice}
-                        <span className="text-base font-normal text-gray-800/60 line-through ml-2">
-                            {currency}{productData.price}
-                        </span>
+                        {showStrikePrice && (
+                            <span className="text-base font-normal text-gray-800/60 line-through ml-2">
+                                {currency}{productData.price}
+                            </span>
+                        )}
                     </p>
                     {hasFlavors && (
                         <div className="mt-6 motion-preset-fade motion-duration-1500">

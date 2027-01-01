@@ -7,7 +7,8 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import Footer from "@/components/seller/Footer";
 import Loading from "@/components/Loading";
-import { CATEGORIES, DEFAULT_CATEGORY } from "@/config/categories";
+import CategoryPicker from "@/components/seller/CategoryPicker";
+import { DEFAULT_CATEGORY } from "@/config/categories";
 import { FiUploadCloud, FiX } from "react-icons/fi";
 
 const UpdateProduct = () => {
@@ -66,7 +67,6 @@ const UpdateProduct = () => {
             setOfferPrice(product.offerPrice.toString());
             setStock(product.stock !== false);
             setFlavors(Array.isArray(product.flavors) ? product.flavors : []);
-            // filter(Boolean) retire les URLs vides
             setExistingImages(Array.isArray(product.image) ? product.image.filter(Boolean) : []);
           } else {
             toast.error('Product not found');
@@ -225,24 +225,12 @@ const UpdateProduct = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-md">
-            <div className="flex flex-col gap-1 min-w-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full max-w-md">
+            <div className="flex flex-col gap-1 min-w-0 sm:col-span-2">
               <label className="text-sm sm:text-base font-medium" htmlFor="category">
                 Category
               </label>
-              <select
-                id="category"
-                className="w-full min-w-0 outline-none md:py-2.5 py-2 px-2.5 rounded border border-gray-500/40 bg-white"
-                onChange={(e) => setCategory(e.target.value)}
-                value={category}
-              >
-                {category && !CATEGORIES.includes(category) && (
-                  <option value={category}>{category}</option>
-                )}
-                {CATEGORIES.map((item) => (
-                  <option key={item} value={item}>{item}</option>
-                ))}
-              </select>
+              <CategoryPicker id="category" value={category} onChange={setCategory} />
             </div>
 
             <div className="flex flex-col gap-1 min-w-0">
@@ -256,13 +244,12 @@ const UpdateProduct = () => {
                 className="w-full min-w-0 outline-none md:py-2.5 py-2 px-2.5 rounded border border-gray-500/40"
                 onChange={(e) => setPrice(e.target.value)}
                 value={price}
-                required
               />
             </div>
 
             <div className="flex flex-col gap-1 min-w-0">
               <label className="text-sm sm:text-base font-medium" htmlFor="offer-price">
-                Offer
+                prix actuel (*)
               </label>
               <input
                 id="offer-price"
@@ -275,7 +262,7 @@ const UpdateProduct = () => {
               />
             </div>
 
-            <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex flex-col gap-1 min-w-0 sm:col-span-2">
               <label className="text-sm sm:text-base font-medium" htmlFor="stock">
                 Stock
               </label>
