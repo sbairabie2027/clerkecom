@@ -12,19 +12,23 @@ import { ClerkProvider } from "@clerk/nextjs";
 const outfit = Outfit({ subsets: ['latin'], weight: ["300", "400", "500"] })
 
 export const metadata = {
-  title: "Sassi Shop - Online Electronics Store | Smartphones, Laptops & More",
-  description: "Sassi Shop – Morocco's trusted online store for smartphones, laptops, headphones & accessories. Best prices, secure checkout & fast delivery across Morocco.",
-  keywords: "smartphone Morocco, laptop shop, electronics store, headphones, online shopping, Sassi Shop",
+  metadataBase: new URL("https://rswolfnutrition.com"),
+  title: "RS Wolf Nutrition - Online Supplements & Protein Store Morocco",
+  description: "RS Wolf Nutrition – Morocco's trusted online store for authentic whey protein, creatine, mass gainers, pre-workout, BCAA & vitamins. Best prices & fast delivery across Morocco.",
+  keywords: "RS Wolf Nutrition, rswolfnutrition, RS Nutrition, rsnutrition, protein Morocco, whey protein Maroc, creatine Morocco, mass gainer, BCAA, pre-workout, gym supplements Morocco, compléments alimentaires Maroc, nutrition sportive Maroc",
+  alternates: {
+    canonical: "/",
+  },
   icons: { 
     icon: '/icon.svg',
     shortcut: '/icon.svg',
     apple: '/icon.svg',
   },
   openGraph: {
-    title: "Sassi Shop - Online Electronics Store Morocco",
-    description: "Sassi Shop – Morocco's trusted online store for smartphones, laptops, headphones & accessories.",
-    url: "https://sassi-shop.vercel.app",
-    siteName: "Sassi Shop",
+    title: "RS Wolf Nutrition - Sports Nutrition & Supplements Morocco",
+    description: "RS Wolf Nutrition – Authentic whey protein, creatine, gainers, pre-workout & fitness supplements with fast delivery across Morocco.",
+    url: "https://rswolfnutrition.com",
+    siteName: "RS Wolf Nutrition",
     type: "website",
     locale: "en_MA",
   },
