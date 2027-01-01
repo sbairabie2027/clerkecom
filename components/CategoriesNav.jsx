@@ -8,7 +8,6 @@ const CategoriesNav = ({ categories }) => {
 
   return (
     <div className="flex flex-wrap gap-3 mt-6">
-      {/* All button */}
       <Link
         href="/all-products"
         className={`px-4 py-2 rounded-full active:scale-90 duration-300 transition text-sm ${
@@ -17,10 +16,9 @@ const CategoriesNav = ({ categories }) => {
             : "bg-white border hover:bg-gray-50"
         }`}
       >
-        All
+        Tout
       </Link>
 
-      {/* Dynamic categories */}
       {categories.map((categorie, index) => {
         const categoriePath = `/all-products/${categoryToSlug(categorie)}`;
         return (
@@ -30,7 +28,7 @@ const CategoriesNav = ({ categories }) => {
             className={`px-4 py-2 rounded-full active:scale-90 duration-300 text-sm transition ${
               pathname === categoriePath
                 ? "bg-gray-50 border"
-                : "bg-white border hover:bg-gray-50 "
+                : "bg-white border hover:bg-gray-50"
             }`}
           >
             {categorie}

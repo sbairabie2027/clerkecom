@@ -174,7 +174,7 @@ const Product = () => {
                     {products.filter(p => p.category === productData.category && p._id !== productData._id).slice(0, 5).map((product, index) => <ProductCard key={index} product={product} />)}
                 </div>
                 <button onClick={() => { router.push('/all-products') }} className="px-8 py-2 mb-16 border rounded text-gray-500/70 hover:bg-slate-50/90 transition">
-                    See more
+                    Voir plus
                 </button>
             </div>
         </div>
