@@ -20,42 +20,56 @@ const PickerLevel = ({ nodes, depth, value, onSelect }) => {
 
   return (
     <ul className={depth > 0 ? "border-l border-gray-200 ml-3" : ""}>
-      {nodes.map((node) => {
+      {nodes.map((node, idx) => {
         const label = node.label ?? node.value;
         const isOpen = openValue === node.value;
         const isSelected = value === node.value;
         const hasChildren = Array.isArray(node.children) && node.children.length > 0;
 
         return (
-          <li key={node.value} className="my-0.5">
+          <li key={`${depth}-${idx}-${node.value}`} className="my-0.5">
             <div
-              className={`flex items-center justify-between rounded-md pr-2 ${
+              className={`flex items-center justify-between gap-1 rounded-md pr-2 ${
                 isSelected ? "bg-rose-50 text-rose-600 font-medium" : "hover:bg-gray-50"
               }`}
-              style={{ paddingLeft: `${8 + depth * 10}px` }}
+              style={{ paddingLeft: `${8 + depth * 12}px` }}
             >
+              {/* Ila 3ndha children: click kat7ell/tsedd. Ila la: kat-selecti */}
               <button
                 type="button"
-                onClick={() => onSelect(node.value)}
-                className="flex-1 py-2 text-left text-sm truncate"
+                onClick={() =>
+                  hasChildren
+                    ? setOpenValue(isOpen ? null : node.value)
+                    : onSelect(node.value)
+                }
+                className="flex-1 py-2 text-left text-sm whitespace-normal"
               >
                 {label}
               </button>
 
               {hasChildren && (
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-label={`Toggle ${label}`}
-                  onClick={() => setOpenValue(isOpen ? null : node.value)}
-                  className={`p-1.5 text-xs rounded ${
-                    isOpen ? "text-rose-600" : "text-gray-500"
-                  }`}
-                >
-                  <span className={`inline-block transition ${isOpen ? "rotate-180" : ""}`}>
-                    ▼
-                  </span>
-                </button>
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => onSelect(node.value)}
+                    className="rounded px-1.5 py-0.5 text-[11px] text-gray-500 hover:bg-gray-200 hover:text-black"
+                  >
+                    Choisir
+                  </button>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-label={`Toggle ${label}`}
+                    onClick={() => setOpenValue(isOpen ? null : node.value)}
+                    className={`p-1 text-xs rounded ${
+                      isOpen ? "text-rose-600" : "text-gray-500"
+                    }`}
+                  >
+                    <span className={`inline-block transition ${isOpen ? "rotate-180" : ""}`}>
+                      ▼
+                    </span>
+                  </button>
+                </div>
               )}
             </div>
 
@@ -110,7 +124,7 @@ const CategoryPicker = ({ value, onChange, id = "category" }) => {
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-30 mt-1 w-72 max-w-[85vw] max-h-72 overflow-y-auto rounded-md border bg-white p-2 shadow-lg">
+        <div className="absolute left-0 top-full z-50 mt-1 w-full min-w-[280px] max-h-96 overflow-y-auto rounded-md border bg-white p-2 shadow-lg">
           <PickerLevel
             nodes={CATEGORY_TREE}
             depth={0}
