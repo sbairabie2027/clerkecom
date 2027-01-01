@@ -12,7 +12,7 @@ const HeaderSlider = () => {
       buttonText1: "Whey Protein",
       buttonText2: "Voir plus",
       imgSrc: assets.header_macbook_image,
-      path: "/all-products/whey-protein",
+      path: "/all-products/whey-concentree",
     },
     {
       id: 2,

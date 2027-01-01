@@ -10,7 +10,7 @@ const products = [
     title: "Whey Protein",
     description:
       "La protéine du quotidien pour développer et maintenir votre masse musculaire.",
-    path: "/all-products/whey-protein",
+    path: "/all-products",
   },
   {
     id: 2,
@@ -18,7 +18,7 @@ const products = [
     title: "Whey Isolate",
     description:
       "Une protéine plus filtrée, idéale pour la sèche : moins de glucides et de lipides.",
-    path: "/all-products/whey-isolate",
+    path: "/all-products",
   },
   {
     id: 3,
@@ -26,7 +26,7 @@ const products = [
     title: "Prise de Masse",
     description:
       "Des gainers riches en calories et en protéines pour accompagner votre prise de poids.",
-    path: "/all-products/gainers",
+    path: "/all-products",
   },
 ];
 
