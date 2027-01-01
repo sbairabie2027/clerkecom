@@ -143,12 +143,12 @@ const Product = () => {
 
                     <div className="flex items-center mt-10 gap-4">
                         <button onClick={handleAddToCart} disabled={productData.stock === false || flavorMissing} className="w-full flex items-center justify-center gap-2 py-3.5 bg-gray-100 text-gray-800/80 hover:bg-gray-200 transition disabled:opacity-50 disabled:cursor-not-allowed">
-                            <FiShoppingCart aria-hidden="true" />
+                            {/* <FiShoppingCart aria-hidden="true" /> */}
                             Ajouter au panier
                         </button>
 
                         <button onClick={handleBuyNow} disabled={productData.stock === false || flavorMissing} className="w-full flex items-center justify-center gap-2 py-3.5 bg-rose-500 text-white hover:bg-rose-600 transition disabled:opacity-50 disabled:cursor-not-allowed">
-                            <FiZap aria-hidden="true" />
+                            {/* <FiZap aria-hidden="true" /> */}
                             Acheter maintenant
                         </button>
                     </div>
